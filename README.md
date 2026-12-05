@@ -249,3 +249,4 @@ Porting checklist:
 Robotics TIAGo adaptation is feasible in principle, but compatibility has not
 yet been demonstrated and requires interface verification and testing."
 # lincolnfinal
+# lincolnfinal
