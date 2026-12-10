@@ -1,0 +1,122 @@
+{
+  "model_type": "Gaussian Process Regression (GPy)",
+  "framework": "GPy",
+  "gpy_version": "1.13.2",
+  "input_dimension": 41,
+  "output_dimensions": 2,
+  "feature_ordering": [
+    "lidar_bin_00",
+    "lidar_bin_01",
+    "lidar_bin_02",
+    "lidar_bin_03",
+    "lidar_bin_04",
+    "lidar_bin_05",
+    "lidar_bin_06",
+    "lidar_bin_07",
+    "lidar_bin_08",
+    "lidar_bin_09",
+    "lidar_bin_10",
+    "lidar_bin_11",
+    "lidar_bin_12",
+    "lidar_bin_13",
+    "lidar_bin_14",
+    "lidar_bin_15",
+    "lidar_bin_16",
+    "lidar_bin_17",
+    "lidar_bin_18",
+    "lidar_bin_19",
+    "lidar_bin_20",
+    "lidar_bin_21",
+    "lidar_bin_22",
+    "lidar_bin_23",
+    "lidar_bin_24",
+    "lidar_bin_25",
+    "lidar_bin_26",
+    "lidar_bin_27",
+    "lidar_bin_28",
+    "lidar_bin_29",
+    "lidar_bin_30",
+    "lidar_bin_31",
+    "lidar_bin_32",
+    "lidar_bin_33",
+    "lidar_bin_34",
+    "lidar_bin_35",
+    "x",
+    "y",
+    "yaw",
+    "curr_linear_x",
+    "curr_angular_z"
+  ],
+  "target_ordering": [
+    "linear_x",
+    "angular_z"
+  ],
+  "lidar_configuration": {
+    "num_bins": 36,
+    "range_max": 5.6,
+    "aggregation": "mean per chunk (len(cleaned) // n_bins)",
+    "inf_nan_handling": "replaced with range_max (5.6m)"
+  },
+  "pose_configuration": {
+    "position": [
+      "x",
+      "y"
+    ],
+    "orientation": "yaw derived via 2.0 * arctan2(qz, qw)"
+  },
+  "memory_window": {
+    "type": "single_step",
+    "window_size": 1,
+    "description": "Predicts next command (t + sample_rate*dt) using current sensor state and current velocity commands (linear_x, angular_z) at time t"
+  },
+  "trajectory_filtering": {
+    "burst_segmentation": true,
+    "burst_activity_threshold": {
+      "linear_x": 0.05,
+      "angular_z": 0.05
+    },
+    "min_burst_length": 2,
+    "subsampling_rate": 3,
+    "timestamp_matching_tolerance_sec": 0.1,
+    "train_ratio": 0.8
+  },
+  "kernel_configuration": {
+    "architecture": "Matern32(input_dim=41, ARD=False) + RBF(input_dim=41)",
+    "components": [
+      {
+        "name": "Mat\u00e9rn 3/2",
+        "class": "GPy.kern.Matern32",
+        "ARD": false
+      },
+      {
+        "name": "Radial Basis Function (RBF / Squared Exponential)",
+        "class": "GPy.kern.RBF",
+        "ARD": false
+      }
+    ]
+  },
+  "fitted_hyperparameters": {
+    "linear_velocity_model": {
+      "sum.Mat32.variance": 4.723898392039294e-63,
+      "sum.Mat32.lengthscale": 156.80668538946688,
+      "sum.rbf.variance": 359.36506382851553,
+      "sum.rbf.lengthscale": 128.30884770792716,
+      "Gaussian_noise.variance": 0.054214738238957665
+    },
+    "angular_velocity_model": {
+      "sum.Mat32.variance": 1.0206570392339861e-14,
+      "sum.Mat32.lengthscale": 65.8475201644926,
+      "sum.rbf.variance": 354.6642265391764,
+      "sum.rbf.lengthscale": 126.95800469824027,
+      "Gaussian_noise.variance": 0.063300304393455
+    }
+  },
+  "dataset_statistics": {
+    "total_samples": 942,
+    "train_samples": 808,
+    "test_samples": 134,
+    "total_trajectories": 18,
+    "train_trajectories": 14,
+    "test_trajectories": 4
+  }
+}

@@ -1,0 +1,5 @@
+numpy==1.26.4
+scipy==1.12.0
+paramz==0.9.6
+GPy==1.13.2
+matplotlib==3.8.4

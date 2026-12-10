@@ -1,0 +1,93 @@
+{
+  "model_name": "gptask3codefinal_gp",
+  "feature_dimension": 41,
+  "feature_names": [
+    "lidar_bin_00",
+    "lidar_bin_01",
+    "lidar_bin_02",
+    "lidar_bin_03",
+    "lidar_bin_04",
+    "lidar_bin_05",
+    "lidar_bin_06",
+    "lidar_bin_07",
+    "lidar_bin_08",
+    "lidar_bin_09",
+    "lidar_bin_10",
+    "lidar_bin_11",
+    "lidar_bin_12",
+    "lidar_bin_13",
+    "lidar_bin_14",
+    "lidar_bin_15",
+    "lidar_bin_16",
+    "lidar_bin_17",
+    "lidar_bin_18",
+    "lidar_bin_19",
+    "lidar_bin_20",
+    "lidar_bin_21",
+    "lidar_bin_22",
+    "lidar_bin_23",
+    "lidar_bin_24",
+    "lidar_bin_25",
+    "lidar_bin_26",
+    "lidar_bin_27",
+    "lidar_bin_28",
+    "lidar_bin_29",
+    "lidar_bin_30",
+    "lidar_bin_31",
+    "lidar_bin_32",
+    "lidar_bin_33",
+    "lidar_bin_34",
+    "lidar_bin_35",
+    "pose_x",
+    "pose_y",
+    "yaw",
+    "current_linear_velocity",
+    "current_angular_velocity"
+  ],
+  "output_names": [
+    "next_linear_velocity",
+    "next_angular_velocity"
+  ],
+  "lidar": {
+    "n_bins": 36,
+    "range_max": 5.6,
+    "invalid_values": ["Infinity", "-Infinity", "NaN"],
+    "reduction": "mean",
+    "chunk_size": "max(1, number_of_ranges // n_bins)",
+    "overflow_behavior": "values beyond 5.6 are clamped; trailing scan values outside the 36 chunks are ignored exactly as in the training script"
+  },
+  "pose": {
+    "yaw_formula": "2 * atan2(orientation.z, orientation.w)",
+    "position": "absolute map-frame x and y as present in the pose JSON"
+  },
+  "training": {
+    "time_tolerance_seconds": 0.1,
+    "joystick_active_threshold": 0.05,
+    "minimum_burst_length": 2,
+    "sample_stride_within_burst": 3,
+    "train_test_split": "segment-wise",
+    "train_ratio": 0.8,
+    "random_seed": 42,
+    "normalization": "training means and standard deviations; standard deviation epsilon 1e-8",
+    "kernel": {
+      "class": "GPy.kern.RBF",
+      "variance": 3.0,
+      "lengthscale": 1.0,
+      "input_dimension": 41
+    },
+    "models": "two independent GPy.models.GPRegression models",
+    "optimizer_call": "model.optimize(messages=True)",
+    "optimized_parameters": {
+      "next_linear_velocity": {
+        "rbf_variance": 40.96836858320524,
+        "rbf_lengthscale": 43.48547516108594,
+        "likelihood_variance": 0.06736705777057321
+      },
+      "next_angular_velocity": {
+        "rbf_variance": 54.1321970708183,
+        "rbf_lengthscale": 49.37265601613066,
+        "likelihood_variance": 0.07424894444423394
+      }
+    }
+  }
+}

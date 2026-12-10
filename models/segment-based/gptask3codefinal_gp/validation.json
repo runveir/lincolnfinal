@@ -1,0 +1,112 @@
+{
+  "dataset": {
+    "total_samples": 362,
+    "feature_dimension": 41,
+    "output_dimension": 2,
+    "train_samples": 291,
+    "test_samples": 71,
+    "total_segments": 52,
+    "train_segments": 41,
+    "test_segments": 11,
+    "train_segment_ids": [
+      "38.2",
+      "18.4",
+      "45.2",
+      "41.1",
+      "46.4",
+      "21.5",
+      "18.2",
+      "46.1",
+      "40.3",
+      "35.4",
+      "41.2",
+      "38.4",
+      "35.1",
+      "23.2",
+      "37.1",
+      "40.6",
+      "45.1",
+      "42.2",
+      "18.1",
+      "37.2",
+      "39.2",
+      "38.1",
+      "42.1",
+      "19.2",
+      "45.3",
+      "35.2",
+      "38.3",
+      "42.3",
+      "21.4",
+      "44.1",
+      "39.3",
+      "21.3",
+      "17.5",
+      "39.1",
+      "19.3",
+      "44.3",
+      "18.3",
+      "20.1",
+      "35.3",
+      "34.2",
+      "40.4"
+    ],
+    "test_segment_ids": [
+      "17.1",
+      "20.2",
+      "42.4",
+      "21.2",
+      "46.2",
+      "17.4",
+      "40.5",
+      "40.1",
+      "17.3",
+      "21.1",
+      "19.1"
+    ]
+  },
+  "metrics": {
+    "train": {
+      "linear": {
+        "r2": 0.9474524092673499,
+        "mse": 0.01185022998822682
+      },
+      "angular": {
+        "r2": 0.9406995719330347,
+        "mse": 0.015951440429346996
+      }
+    },
+    "test": {
+      "linear": {
+        "r2": 0.9447111923853474,
+        "mse": 0.011194037283086697
+      },
+      "angular": {
+        "r2": 0.8717986843517707,
+        "mse": 0.024296994450427052
+      }
+    }
+  },
+  "export_verification": {
+    "method": "Predictions from each original in-memory model were compared with the corresponding reloaded pickle model on the identical held-out normalized test inputs; output means and predictive variances were compared after inverse normalization.",
+    "passed": true,
+    "tolerance": {
+      "rtol": 0.0,
+      "atol": 1e-12
+    },
+    "max_absolute_mean_difference": {
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    "max_absolute_variance_difference": {
+      "linear": 0.0,
+      "angular": 0.0
+    }
+  },
+  "training": {
+    "library": "GPy 1.15.0",
+    "kernel": "RBF(input_dim=41, variance=3.0, lengthscale=1.0)",
+    "models": "two independent GPRegression models",
+    "optimization_call": "model.optimize(messages=True)"
+  }
+}

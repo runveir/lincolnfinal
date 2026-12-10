@@ -1,0 +1,7 @@
+numpy==2.5.4
+scipy==1.18.1
+paramz==0.10.0
+GPy==1.15.0
+
+# Test dependency (optional):
+# pytest==9.2.0
